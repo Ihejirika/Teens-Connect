@@ -14,7 +14,7 @@ export default function Founder() {
                 <div className="absolute inset-0 bg-green-200 rounded-3xl blur-2xl opacity-60 transform -rotate-3 scale-105"></div>
 
                 <img
-                    src="/TCC Owner.jpg" // Save her picture in your public folder as founder.jpg
+                    src="/TCC Owner.jpg"// Save her picture in your public folder as founder.jpg
                     alt="Founder of Teens Connect"
                     className="relative z-10 rounded-3xl shadow-2xl border-4 border-white object-cover w-full aspect-[4/5]"
                 />
