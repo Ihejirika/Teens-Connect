@@ -35,6 +35,9 @@ export default function Navbar() {
                         <Link to="/about" className="text-gray-600 hover:text-green-700 font-medium transition">
                             About
                         </Link>
+                        <Link to="/gallery" className="text-gray-600 hover:text-green-700 font-medium transition">
+                            Gallery
+                        </Link>
                         <Link to="/register" className="bg-orange-500 text-white px-6 py-2 rounded-full font-bold hover:bg-orange-600 transition shadow-sm hover:shadow-md">
                             Register
                         </Link>
@@ -77,6 +80,13 @@ export default function Navbar() {
                             className="block px-3 py-3 rounded-md text-base font-medium text-gray-800 hover:bg-green-50 hover:text-green-700"
                         >
                             About
+                        </Link>
+                        <Link
+                            to="/gallery"
+                            onClick={closeMenu}
+                            className="block px-3 py-3 rounded-md text-base font-medium text-gray-800 hover:bg-green-50 hover:text-green-700"
+                        >
+                            Gallery
                         </Link>
                         <Link
                             to="/register"

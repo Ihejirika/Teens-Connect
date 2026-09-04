@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import Founder from "../components/Founder"; // <-- Import the new Founder component
 
 export default function About() {
     return (
@@ -65,7 +66,6 @@ export default function About() {
                         transition={{ duration: 0.6 }}
                         className="grid grid-cols-2 gap-4"
                     >
-                        {/* You can replace these with actual event photos later! */}
                         <div className="bg-gray-200 rounded-3xl h-64 overflow-hidden shadow-sm">
                             <img src="/group-photo-2.jpeg" alt="Teens having fun" className="w-full h-full object-cover" />
                         </div>
@@ -76,6 +76,10 @@ export default function About() {
 
                 </div>
             </section>
+
+            {/* THE FOUNDER SECTION */}
+            {/* Added here so it flows naturally after the mission statement */}
+            <Founder />
 
             {/* Call to Action Section */}
             <section className="px-4 pb-10">

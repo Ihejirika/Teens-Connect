@@ -5,13 +5,14 @@ import Footer from "./components/layout/Footer";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Register from "./pages/Register";
-import CustomCursor from "./components/CustomCursor"; // <-- Import the cursor here
+import Gallery from "./pages/Gallery"; // <-- Import the new Gallery page here
+import CustomCursor from "./components/CustomCursor";
 
 function App() {
   return (
     <Router>
       <ScrollToTop />
-      <CustomCursor /> {/* <-- Add it right here outside your routes! */}
+      <CustomCursor />
 
       <div className="min-h-screen flex flex-col font-sans text-gray-900 bg-white">
         <Navbar />
@@ -21,6 +22,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/gallery" element={<Gallery />} /> {/* <-- Add the route here! */}
           </Routes>
         </main>
 
