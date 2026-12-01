@@ -1,0 +1,25 @@
+# Netlify build settings (used when the site is deployed from git).
+# If you deploy by dragging the dist folder into Netlify, this file is ignored.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app: send every route (/register, /checkin, ...) to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Allow the check-in page to use the camera; keep the staff page out of search results
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/checkin"
+  [headers.values]
+    X-Robots-Tag = "noindex"

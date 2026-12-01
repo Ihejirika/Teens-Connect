@@ -1,17 +1,17 @@
 import { motion } from "framer-motion";
 
+// A styled separator to give the lightning bolts that popping orange color
+const Separator = () => <span className="text-orange-400 mx-4">⚡</span>;
+
+const BannerContent = () => (
+    <div className="flex items-center">
+        TEENS CONNECT 2026 <Separator />
+        DILIGENCE CONFERENCE <Separator />
+        LEMACO HALL, MARQUEE & GARDEN (LE PLATINUM HALL), 24/26 ADA-GEORGE ROAD <Separator />
+    </div>
+);
+
 export default function ScrollingBanner() {
-    // A styled separator to give the lightning bolts that popping orange color
-    const Separator = () => <span className="text-orange-400 mx-4">⚡</span>;
-
-    const BannerContent = () => (
-        <div className="flex items-center">
-            TEENS CONNECT 2026 <Separator />
-            DILIGENCE CONFERENCE <Separator />
-            LEMACO HALL, MARQUEE & GARDEN (LE PLATINUM HALL), 24/26 ADA-GEORGE ROAD <Separator />
-        </div>
-    );
-
     return (
         <div className="bg-green-800 py-3 overflow-hidden flex whitespace-nowrap border-y-2 border-green-900 z-40 relative shadow-inner">
             <motion.div

@@ -1,26 +1,32 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
+// Reusable UI block matching the brand's green and orange
+const TimeBlock = ({ value, label }) => (
+    <div className="bg-green-800/60 rounded-2xl p-4 md:p-8 w-24 md:w-36 flex flex-col items-center justify-center border border-green-700 shadow-xl backdrop-blur-md transition transform hover:-translate-y-1 hover:shadow-orange-500/20">
+        <span className="text-4xl md:text-6xl font-black text-orange-400 mb-2 drop-shadow-md">
+            {String(value).padStart(2, '0')}
+        </span>
+        <span className="text-xs md:text-sm text-green-100 uppercase tracking-widest font-semibold">{label}</span>
+    </div>
+);
+
 export default function Countdown() {
     // Set your target date here (Format: YYYY-MM-DDTHH:MM:SS)
     const targetDate = new Date("2027-10-24T09:00:00");
 
     const calculateTimeLeft = () => {
         const difference = +targetDate - +new Date();
-        let timeLeft = {};
-
         if (difference > 0) {
-            timeLeft = {
+            return {
                 days: Math.floor(difference / (1000 * 60 * 60 * 24)),
                 hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
                 minutes: Math.floor((difference / 1000 / 60) % 60),
                 seconds: Math.floor((difference / 1000) % 60)
             };
-        } else {
-            // Event has started
-            timeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 };
         }
-        return timeLeft;
+        // Event has started
+        return { days: 0, hours: 0, minutes: 0, seconds: 0 };
     };
 
     const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
@@ -31,16 +37,6 @@ export default function Countdown() {
         }, 1000);
         return () => clearTimeout(timer);
     });
-
-    // Reusable UI block matching the brand's green and orange
-    const TimeBlock = ({ value, label }) => (
-        <div className="bg-green-800/60 rounded-2xl p-4 md:p-8 w-24 md:w-36 flex flex-col items-center justify-center border border-green-700 shadow-xl backdrop-blur-md transition transform hover:-translate-y-1 hover:shadow-orange-500/20">
-            <span className="text-4xl md:text-6xl font-black text-orange-400 mb-2 drop-shadow-md">
-                {String(value).padStart(2, '0')}
-            </span>
-            <span className="text-xs md:text-sm text-green-100 uppercase tracking-widest font-semibold">{label}</span>
-        </div>
-    );
 
     return (
         <section className="bg-green-900 py-24 px-4 flex flex-col items-center justify-center text-center relative overflow-hidden border-b-[8px] border-orange-500">

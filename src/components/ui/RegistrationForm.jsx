@@ -2,11 +2,12 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheckCircle, faSpinner } from "@fortawesome/free-solid-svg-icons";
-import { supabase } from "../../utils/supabase"; // Import your Supabase client
+import { supabase } from "../../utils/supabase";
+import TicketCard from "./TicketCard";
 
 export default function RegistrationForm() {
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [isSuccess, setIsSuccess] = useState(false);
+    const [ticket, setTicket] = useState(null); // { ticket_code, full_name, already_registered }
     const [formData, setFormData] = useState({
         fullName: "",
         email: "",
@@ -23,25 +24,27 @@ export default function RegistrationForm() {
         e.preventDefault();
         setIsSubmitting(true);
 
+        if (formData.gender === "select") {
+            alert("Please select a gender.");
+            setIsSubmitting(false);
+            return;
+        }
+
         try {
-            // Insert data directly into your Supabase 'registrations' table
-            const { error } = await supabase
-                .from('registrations')
-                .insert([
-                    {
-                        full_name: formData.fullName,
-                        email: formData.email,
-                        phone: formData.phone,
-                        age: parseInt(formData.age),
-                        gender: formData.gender
-                    }
-                ]);
+            // Saves the registration and returns a unique ticket code (see backend/supabase/migrations)
+            const { data, error } = await supabase.rpc("register_attendee", {
+                p_full_name: formData.fullName,
+                p_email: formData.email,
+                p_phone: formData.phone,
+                p_age: parseInt(formData.age, 10),
+                p_gender: formData.gender,
+            });
 
             if (error) {
                 console.error("Supabase error:", error.message);
                 alert("Registration failed: " + error.message);
             } else {
-                setIsSuccess(true);
+                setTicket(data);
             }
         } catch (error) {
             console.error("Network error:", error);
@@ -51,24 +54,31 @@ export default function RegistrationForm() {
         }
     };
 
-    if (isSuccess) {
+    if (ticket) {
         return (
             <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-white p-10 rounded-3xl shadow-xl border border-green-100 text-center"
+                className="bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-green-100 text-center"
             >
-                <FontAwesomeIcon icon={faCheckCircle} className="text-6xl text-green-500 mb-6" />
-                <h3 className="text-3xl font-black text-gray-900 mb-2">You're All Set!</h3>
+                <FontAwesomeIcon icon={faCheckCircle} className="text-5xl text-green-500 mb-4" />
+                <h3 className="text-3xl font-black text-gray-900 mb-2">
+                    {ticket.already_registered ? "You're Already Registered!" : "You're All Set!"}
+                </h3>
                 <p className="text-gray-600 mb-8">
-                    Your registration was successful. We can't wait to see you in your blue jeans!
+                    {ticket.already_registered
+                        ? "We found your existing registration. Here's your ticket again."
+                        : "Your registration was successful. We can't wait to see you in your blue jeans!"}
                 </p>
+
+                <TicketCard fullName={ticket.full_name} ticketCode={ticket.ticket_code} />
+
                 <button
                     onClick={() => {
-                        setIsSuccess(false);
+                        setTicket(null);
                         setFormData({ fullName: "", email: "", phone: "", age: "", gender: "select" });
                     }}
-                    className="text-orange-600 font-bold hover:text-orange-700 transition underline"
+                    className="mt-8 text-orange-600 font-bold hover:text-orange-700 transition underline"
                 >
                     Register another teenager
                 </button>
