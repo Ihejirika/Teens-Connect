@@ -88,7 +88,6 @@ begin
     from public.registrations r
     where public.normalize_name(r.full_name) = public.normalize_name(v_name)
       and (public.normalize_phone(r.phone) = v_phone or lower(r.email) = v_email)
-    order by r.created_at
     limit 1;
 
     if found then
