@@ -11,6 +11,16 @@ This:
 
 > Deploy the updated website **right after** running this. The old site inserts into the table directly, and that stops working once the migration runs.
 
+## 1b. Registration rules (run after step 1)
+Run `migrations/002_capacity_duplicates_age.sql` the same way. It adds:
+- **Capacity:** registration closes at 5000 tickets.
+- **Duplicates:** the same phone + same name (or the same email + same name) gets the existing ticket back instead of a new one. Capital letters and extra spaces are ignored, and `+234 803…`, `234803…` and `0803…` count as the same number.
+- **Siblings:** a different name on the same phone gets a new ticket, up to 5 tickets per phone number.
+- **Age:** only 13 to 19 is accepted, even if someone bypasses the form.
+
+To change a limit, edit the numbers in `registration_settings()` at the top of that file and run it again
+(`select 5000, 5, 13, 19` = capacity, tickets per phone, minimum age, maximum age).
+
 ## 2. Add registration-desk staff
 For each staff member:
 1. Dashboard → **Authentication → Users → Add user** (email + password, tick "Auto confirm").
