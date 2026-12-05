@@ -16,7 +16,7 @@ export default function Hero() {
                             transition={{ duration: 0.5 }}
                             className="inline-block bg-orange-100 text-orange-700 px-4 py-1 rounded-full text-sm font-bold tracking-wide mb-6"
                         >
-                            TEENS CONNECT 2026
+                            TEENS CONNECT 2027
                         </motion.div>
 
                         <motion.h1
@@ -77,7 +77,7 @@ export default function Hero() {
 
                         <img
                             src="/flyer.jpg"
-                            alt="Teens Connect 2026 Official Flyer"
+                            alt="Teens Connect 2027 Official Flyer"
                             className="relative z-10 w-full max-w-md rounded-2xl shadow-2xl border-4 border-white transform hover:-translate-y-2 transition duration-500"
                         />
                     </motion.div>

@@ -25,7 +25,7 @@ async function buildTicketImage(fullName, ticketCode) {
     ctx.textAlign = "center";
     ctx.fillStyle = "#ffffff";
     ctx.font = "900 64px system-ui, sans-serif";
-    ctx.fillText("TEENS CONNECT 2026", W / 2, 110);
+    ctx.fillText("TEENS CONNECT 2027", W / 2, 110);
     ctx.font = "600 30px system-ui, sans-serif";
     ctx.fillStyle = "#bbf7d0";
     ctx.fillText("ADMIT ONE · FREE TICKET", W / 2, 170);
@@ -84,7 +84,7 @@ export default function TicketCard({ fullName, ticketCode }) {
             <div className="bg-green-900 text-white px-6 py-4 flex items-center gap-3">
                 <FontAwesomeIcon icon={faTicket} className="text-orange-400 text-xl" />
                 <div>
-                    <p className="font-black tracking-tight leading-tight">TEENS CONNECT 2026</p>
+                    <p className="font-black tracking-tight leading-tight">TEENS CONNECT 2027</p>
                     <p className="text-green-200 text-xs font-semibold tracking-wider">ADMIT ONE · FREE TICKET</p>
                 </div>
             </div>

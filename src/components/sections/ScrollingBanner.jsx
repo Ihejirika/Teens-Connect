@@ -5,7 +5,7 @@ const Separator = () => <span className="text-orange-400 mx-4">⚡</span>;
 
 const BannerContent = () => (
     <div className="flex items-center">
-        TEENS CONNECT 2026 <Separator />
+        TEENS CONNECT 2027 <Separator />
         DILIGENCE CONFERENCE <Separator />
         LEMACO HALL, MARQUEE & GARDEN (LE PLATINUM HALL), 24/26 ADA-GEORGE ROAD <Separator />
     </div>

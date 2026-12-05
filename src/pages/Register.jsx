@@ -24,7 +24,7 @@ export default function Register() {
                     </h1>
                     {/* Description is back to light green */}
                     <p className="text-green-100 text-lg max-w-xl mx-auto">
-                        Teens Connect 2026 is strictly by ticket registration. Fill out the details below to reserve your seat for the Diligence conference.
+                        Teens Connect 2027 is strictly by ticket registration. Fill out the details below to reserve your seat for the Diligence conference.
                     </p>
                 </motion.div>
 

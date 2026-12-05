@@ -46,7 +46,7 @@ export default function About() {
                             Whether through high-energy games, inspiring worship, or practical workshops, our goal is to equip the next generation with the spiritual and mental tools they need to thrive in today's world.
                         </p>
 
-                        <h2 className="text-3xl font-bold text-gray-900 mb-6">The 2026 Theme: Diligence</h2>
+                        <h2 className="text-3xl font-bold text-gray-900 mb-6">The 2027 Theme: Diligence</h2>
                         <div className="bg-orange-50 border-l-4 border-orange-500 p-6 rounded-r-2xl mb-6">
                             <p className="text-gray-800 font-medium italic mb-2">
                                 "Lazy hands make for poverty, but diligent hands bring wealth."
