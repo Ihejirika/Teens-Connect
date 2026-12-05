@@ -13,13 +13,13 @@ This:
 
 ## 1b. Registration rules (run after step 1)
 Run `migrations/002_capacity_duplicates_age.sql` the same way. It adds:
-- **Capacity:** registration closes at 5000 tickets.
+- **Capacity:** registration closes at 1900 tickets.
 - **Duplicates:** the same phone + same name (or the same email + same name) gets the existing ticket back instead of a new one. Capital letters and extra spaces are ignored, and `+234 803…`, `234803…` and `0803…` count as the same number.
 - **Siblings:** a different name on the same phone gets a new ticket, up to 5 tickets per phone number.
 - **Age:** only 13 to 19 is accepted, even if someone bypasses the form.
 
 To change a limit, edit the numbers in `registration_settings()` at the top of that file and run it again
-(`select 5000, 5, 13, 19` = capacity, tickets per phone, minimum age, maximum age).
+(`select 1900, 5, 13, 19` = capacity, tickets per phone, minimum age, maximum age).
 
 ## 2. Add registration-desk staff
 For each staff member:
@@ -62,7 +62,7 @@ Emails go out through [Resend](https://resend.com). One-time setup:
 5. Register yourself on the site with your own email to test.
 
 > **Sending limits:** Resend's free plan allows 100 emails a day / 3,000 a month. Every registration and every
-> check-in is one email, so with hundreds of teens (and up to 5,000 check-ins on the day) you'll need a paid plan
+> check-in is one email, so with hundreds of teens (and up to 1,900 check-ins on the day) you'll need a paid plan
 > for that month, or set `enabled` to `false` in `email_settings()` to turn emails off (e.g. on the day).
 > If emails fail, registration and check-in still work as normal.
 

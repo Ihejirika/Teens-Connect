@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Teens Connect: registration rules
---   * Hall capacity: at most 5000 tickets
+--   * Hall capacity: at most 1900 tickets
 --   * Duplicates: same phone + same name returns the existing ticket
 --     (also still same email + same name)
 --   * At most 5 tickets per phone number (siblings sharing a parent's phone)
@@ -14,7 +14,7 @@ create or replace function public.registration_settings()
 returns table (capacity int, max_per_phone int, min_age int, max_age int)
 language sql
 immutable
-as $$ select 5000, 5, 13, 19 $$;
+as $$ select 1900, 5, 13, 19 $$;
 
 -- "+234 803 123 4567", "2348031234567" and "0803-123-4567" all become "08031234567"
 create or replace function public.normalize_phone(p text)
