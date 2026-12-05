@@ -41,12 +41,16 @@ $$;
 create table if not exists public.ticket_emails (
     id              bigint generated always as identity primary key,
     sent_at         timestamptz not null default now(),
-    registration_id bigint not null,
+    ticket_code     text,
     kind            text not null,       -- 'registered' | 'checked_in'
     email           text not null,
     request_id      bigint,              -- pg_net request id (null = not sent, see note)
     note            text
 );
+-- Earlier version of this file used registrations.id, which not every
+-- registrations table has. Ticket codes are unique, so use those.
+alter table public.ticket_emails add column if not exists ticket_code text;
+alter table public.ticket_emails drop column if exists registration_id;
 alter table public.ticket_emails enable row level security;
 revoke all on public.ticket_emails from anon, authenticated;
 
@@ -92,8 +96,8 @@ begin
     from vault.decrypted_secrets where name = 'resend_api_key' limit 1;
 
     if v_key is null or v_key = '' then
-        insert into public.ticket_emails (registration_id, kind, email, note)
-        values (p_reg.id, p_kind, p_reg.email, 'skipped: resend_api_key not set in Vault');
+        insert into public.ticket_emails (ticket_code, kind, email, note)
+        values (p_reg.ticket_code, p_kind, p_reg.email, 'skipped: resend_api_key not set in Vault');
         return;
     end if;
 
@@ -155,15 +159,16 @@ begin
         timeout_milliseconds := 10000
     );
 
-    insert into public.ticket_emails (registration_id, kind, email, request_id)
-    values (p_reg.id, p_kind, p_reg.email, v_req);
+    insert into public.ticket_emails (ticket_code, kind, email, request_id)
+    values (p_reg.ticket_code, p_kind, p_reg.email, v_req);
 exception when others then
     -- Log and carry on; the registration / check-in still succeeds
+    raise warning 'Ticket email failed for %: %', p_reg.ticket_code, sqlerrm;
     begin
-        insert into public.ticket_emails (registration_id, kind, email, note)
-        values (p_reg.id, p_kind, coalesce(p_reg.email, ''), 'error: ' || sqlerrm);
+        insert into public.ticket_emails (ticket_code, kind, email, note)
+        values (p_reg.ticket_code, p_kind, coalesce(p_reg.email, ''), 'error: ' || sqlerrm);
     exception when others then
-        null;
+        raise warning 'Could not log ticket email failure: %', sqlerrm;
     end;
 end;
 $$;
