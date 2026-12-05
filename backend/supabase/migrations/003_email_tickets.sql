@@ -29,9 +29,9 @@ immutable
 as $$
     select
         true,
-        'Teens Connect <tickets@YOUR-DOMAIN.com>',
+        'Teens Connect <tickets@teensconnect.com.ng>',
         '',
-        '',
+        'Thursday, 12 August 2027, 9:00 AM',
         'Lemaco Hall, Plot 24/26 Ada-George Road, Port Harcourt'
 $$;
 

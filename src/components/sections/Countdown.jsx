@@ -13,7 +13,7 @@ const TimeBlock = ({ value, label }) => (
 
 export default function Countdown() {
     // Set your target date here (Format: YYYY-MM-DDTHH:MM:SS)
-    const targetDate = new Date("2027-10-24T09:00:00");
+    const targetDate = new Date("2027-08-12T09:00:00+01:00");
 
     const calculateTimeLeft = () => {
         const difference = +targetDate - +new Date();
