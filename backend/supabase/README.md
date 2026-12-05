@@ -42,6 +42,44 @@ Several desks can scan at the same time, and a ticket can only be checked in onc
 
 The camera only works over **https** (your live Netlify site is fine) or on `localhost`.
 
+## 4. Email tickets (on registration and on check-in)
+`migrations/003_email_tickets.sql` makes the database email each teen their ticket (name, QR code, code):
+- when they **register** (new registrations only; re-registering just shows the existing ticket on screen)
+- when they are **checked in** at the desk ("You're checked in, welcome!" plus the ticket)
+
+Emails go out through [Resend](https://resend.com). One-time setup:
+1. Create a Resend account, then **Domains → Add domain** and add the DNS records it shows you
+   (a domain you own, e.g. the site's custom domain). Wait until it says *Verified*.
+2. **API Keys → Create API key** (permission: *Sending access*). Copy it (`re_...`).
+3. In Supabase SQL Editor, save the key in Vault (run once; it is not stored in the website code):
+   ```sql
+   select vault.create_secret('re_your_key_here', 'resend_api_key');
+   ```
+   To change it later: `select vault.update_secret((select id from vault.secrets where name = 'resend_api_key'), 're_new_key');`
+4. Open `migrations/003_email_tickets.sql`, edit `email_settings()` near the top:
+   the **from** address must use your verified domain (e.g. `Teens Connect <tickets@yourdomain.com>`),
+   and fill in the event date/time if you want it in the email. Then **Run** the file.
+5. Register yourself on the site with your own email to test.
+
+> **Sending limits:** Resend's free plan allows 100 emails a day / 3,000 a month. Every registration and every
+> check-in is one email, so with hundreds of teens (and up to 5,000 check-ins on the day) you'll need a paid plan
+> for that month, or set `enabled` to `false` in `email_settings()` to turn emails off (e.g. on the day).
+> If emails fail, registration and check-in still work as normal.
+
+Check what was sent:
+```sql
+-- Latest emails, with Resend's reply (status 200 = accepted; replies are kept ~6 hours)
+select e.sent_at, e.kind, e.email, e.note, r.status_code, r.content
+from public.ticket_emails e
+left join net._http_response r on r.id = e.request_id
+order by e.sent_at desc limit 50;
+```
+
+Re-send someone's ticket by hand:
+```sql
+select public.send_ticket_email(r, 'registered') from public.registrations r where ticket_code = 'TC26-XXXXXX';
+```
+
 ## Useful queries
 ```sql
 -- Everyone, with check-in status

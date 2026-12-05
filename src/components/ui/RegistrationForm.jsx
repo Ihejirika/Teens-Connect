@@ -70,6 +70,11 @@ export default function RegistrationForm() {
                         ? "We found your existing registration. Here's your ticket again."
                         : "Your registration was successful. We can't wait to see you in your blue jeans!"}
                 </p>
+                {!ticket.already_registered && (
+                    <p className="text-sm text-gray-500 -mt-6 mb-8">
+                        We've also emailed this ticket to {formData.email}. Check your spam folder if it isn't there in a few minutes.
+                    </p>
+                )}
 
                 <TicketCard fullName={ticket.full_name} ticketCode={ticket.ticket_code} />
 
